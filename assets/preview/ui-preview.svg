@@ -1,0 +1,94 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 800' width='1280' height='800' role='img' aria-labelledby='ttl dsc'>
+<title id='ttl'>DocuFlow AI — illustrative UI preview</title>
+<desc id='dsc'>Illustrative UI Preview — Not a Live Application Screenshot.</desc>
+<defs>
+<linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0B1220'/><stop offset='1' stop-color='#0D1524'/></linearGradient>
+<linearGradient id='am' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#E3B25C'/><stop offset='1' stop-color='#C9922F'/></linearGradient>
+</defs>
+<rect width='1280' height='800' fill='url(#bg)'/>
+<g font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='1280' height='64' fill='#080E18'/>
+<circle cx='34' cy='32' r='10' fill='url(#am)'/>
+<text x='54' y='37' font-size='16' font-weight='700' fill='#EAF1FB'>DocuFlow AI</text>
+<text x='152' y='37' font-size='12' fill='#7286A3'>topic → research → script → voice → film</text>
+<rect x='1076' y='18' width='172' height='28' rx='14' fill='#101D2E' stroke='#22334B'/>
+<circle cx='1096' cy='32' r='4' fill='#4ADE80'/>
+<text x='1108' y='36' font-size='11' fill='#A6B7CF'>Pipeline ready</text>
+<rect y='64' width='212' height='736' fill='#080E18'/>
+<rect x='12' y='92' width='188' height='34' rx='8' fill='#152238'/>
+<rect x='12' y='92' width='3' height='34' rx='1.5' fill='url(#am)'/>
+<text x='30' y='114' font-size='12.5' font-weight='600' fill='#E3B25C'>Dashboard</text>
+<text x='30' y='152' font-size='12.5' fill='#8A9DB6'>Projects</text>
+<text x='30' y='190' font-size='12.5' fill='#8A9DB6'>Research</text>
+<text x='30' y='228' font-size='12.5' fill='#8A9DB6'>Script</text>
+<text x='30' y='266' font-size='12.5' fill='#8A9DB6'>Scenes</text>
+<text x='30' y='304' font-size='12.5' fill='#8A9DB6'>Narration</text>
+<text x='30' y='342' font-size='12.5' fill='#8A9DB6'>Subtitles</text>
+<text x='30' y='380' font-size='12.5' fill='#8A9DB6'>Render</text>
+<text x='30' y='418' font-size='12.5' fill='#8A9DB6'>Export</text>
+<text x='30' y='456' font-size='12.5' fill='#8A9DB6'>Settings</text>
+<rect x='24' y='690' width='164' height='1' fill='#16233A'/>
+<text x='24' y='716' font-size='11' fill='#5C6E88'>v1.0.0 · local mode</text>
+<text x='244' y='116' font-size='21' font-weight='700' fill='#F2F7FD'>The Silk Road — Rise and Fall</text>
+<text x='244' y='142' font-size='12' fill='#8A9DB6'>Project #3 · documentary · 12 scenes · 294 s · 1280×720 · H.264 and AAC</text>
+<rect x='244' y='164' width='246' height='86' rx='10' fill='#101A2B' stroke='#1D2B42'/>
+<text x='266' y='190' font-size='10.5' fill='#6F829E'>SCRIPT</text>
+<text x='266' y='216' font-size='18' font-weight='700' fill='#EAF1FB'>695 words</text>
+<text x='266' y='236' font-size='10.5' fill='#5C6E88'>reviewed and locked</text>
+<rect x='506' y='164' width='246' height='86' rx='10' fill='#101A2B' stroke='#1D2B42'/>
+<text x='528' y='190' font-size='10.5' fill='#6F829E'>SCENES</text>
+<text x='528' y='216' font-size='18' font-weight='700' fill='#EAF1FB'>12 planned</text>
+<text x='528' y='236' font-size='10.5' fill='#5C6E88'>avg 24.5 s each</text>
+<rect x='768' y='164' width='246' height='86' rx='10' fill='#101A2B' stroke='#1D2B42'/>
+<text x='790' y='190' font-size='10.5' fill='#6F829E'>RUNTIME</text>
+<text x='790' y='216' font-size='18' font-weight='700' fill='#EAF1FB'>4:54</text>
+<text x='790' y='236' font-size='10.5' fill='#5C6E88'>294 s at 24 fps</text>
+<rect x='244' y='272' width='560' height='300' rx='10' fill='#101A2B' stroke='#1D2B42'/>
+<text x='266' y='300' font-size='11' font-weight='600' fill='#A6B7CF'>SCENE PLAN</text>
+<text x='646' y='300' font-size='10.5' fill='#5C6E88'>duration</text>
+<text x='744' y='300' font-size='10.5' fill='#5C6E88'>status</text>
+<line x1='266' y1='314' x2='782' y2='314' stroke='#1D2B42'/>
+<text x='266' y='340' font-size='12' fill='#DCE7F5'>01 · Opening — Samarkand before dawn</text>
+<text x='646' y='340' font-size='12' fill='#8A9DB6'>00:24</text>
+<text x='752' y='340' font-size='12' fill='#4ADE80'>✓</text>
+<line x1='266' y1='354' x2='782' y2='354' stroke='#16233A'/>
+<text x='266' y='380' font-size='12' fill='#DCE7F5'>02 · The first caravans</text>
+<text x='646' y='380' font-size='12' fill='#8A9DB6'>00:27</text>
+<text x='752' y='380' font-size='12' fill='#4ADE80'>✓</text>
+<line x1='266' y1='394' x2='782' y2='394' stroke='#16233A'/>
+<text x='266' y='420' font-size='12' fill='#DCE7F5'>03 · Crossing the Pamirs</text>
+<text x='646' y='420' font-size='12' fill='#8A9DB6'>00:22</text>
+<text x='752' y='420' font-size='12' fill='#4ADE80'>✓</text>
+<line x1='266' y1='434' x2='782' y2='434' stroke='#16233A'/>
+<text x='266' y='460' font-size='12' fill='#DCE7F5'>04 · Silk, horses and ideas</text>
+<text x='646' y='460' font-size='12' fill='#8A9DB6'>00:31</text>
+<text x='752' y='460' font-size='12' fill='#4ADE80'>✓</text>
+<line x1='266' y1='474' x2='782' y2='474' stroke='#16233A'/>
+<text x='266' y='500' font-size='12' fill='#DCE7F5'>05 · Plague and the closing of the road</text>
+<text x='646' y='500' font-size='12' fill='#8A9DB6'>00:26</text>
+<text x='752' y='500' font-size='12' fill='#E3B25C'>…</text>
+<line x1='266' y1='514' x2='782' y2='514' stroke='#16233A'/>
+<text x='266' y='540' font-size='11' fill='#5C6E88'>+ 7 more scenes in this act</text>
+<rect x='824' y='272' width='424' height='300' rx='10' fill='#101A2B' stroke='#1D2B42'/>
+<text x='848' y='300' font-size='11' font-weight='600' fill='#A6B7CF'>PIPELINE</text>
+<circle cx='852' cy='330' r='5' fill='#4ADE80'/><text x='868' y='334' font-size='12' fill='#DCE7F5'>Research</text><text x='1180' y='334' font-size='11' fill='#4ADE80'>done</text>
+<circle cx='852' cy='360' r='5' fill='#4ADE80'/><text x='868' y='364' font-size='12' fill='#DCE7F5'>Facts and sources</text><text x='1180' y='364' font-size='11' fill='#4ADE80'>done</text>
+<circle cx='852' cy='390' r='5' fill='#4ADE80'/><text x='868' y='394' font-size='12' fill='#DCE7F5'>Script</text><text x='1180' y='394' font-size='11' fill='#4ADE80'>done</text>
+<circle cx='852' cy='420' r='5' fill='#4ADE80'/><text x='868' y='424' font-size='12' fill='#DCE7F5'>Scene plan</text><text x='1180' y='424' font-size='11' fill='#4ADE80'>done</text>
+<circle cx='852' cy='450' r='5' fill='#4ADE80'/><text x='868' y='454' font-size='12' fill='#DCE7F5'>Narration</text><text x='1180' y='454' font-size='11' fill='#4ADE80'>done</text>
+<circle cx='852' cy='480' r='5' fill='#4ADE80'/><text x='868' y='484' font-size='12' fill='#DCE7F5'>Visuals</text><text x='1180' y='484' font-size='11' fill='#4ADE80'>done</text>
+<circle cx='852' cy='510' r='5' fill='#4ADE80'/><text x='868' y='514' font-size='12' fill='#DCE7F5'>Subtitles</text><text x='1180' y='514' font-size='11' fill='#4ADE80'>done</text>
+<circle cx='852' cy='540' r='5' fill='#E3B25C'/><text x='868' y='544' font-size='12' fill='#DCE7F5'>Render</text><text x='1180' y='544' font-size='11' fill='#E3B25C'>in progress</text>
+<rect x='244' y='592' width='1004' height='64' rx='10' fill='#101A2B' stroke='#1D2B42'/>
+<text x='266' y='614' font-size='10.5' fill='#6F829E'>TIMELINE · 294 s</text>
+<rect x='266' y='622' width='150' height='16' rx='3' fill='#E3B25C' opacity='0.95'/>
+<rect x='422' y='622' width='170' height='16' rx='3' fill='#D8A24C' opacity='0.85'/>
+<rect x='598' y='622' width='120' height='16' rx='3' fill='#C78F3E' opacity='0.8'/>
+<rect x='724' y='622' width='210' height='16' rx='3' fill='#B57C31' opacity='0.75'/>
+<rect x='940' y='622' width='140' height='16' rx='3' fill='#9C6828' opacity='0.7'/>
+<rect x='1086' y='622' width='142' height='16' rx='3' fill='#7C521F' opacity='0.65'/>
+<rect x='244' y='700' width='1004' height='76' rx='10' fill='#1A1206' stroke='#4A3413'/>
+<text x='268' y='730' font-size='14' font-weight='700' fill='#E3B25C'>Illustrative UI Preview — Not a Live Application Screenshot</text>
+<text x='268' y='754' font-size='11.5' fill='#B08A4A'>A design mock-up of the project workspace. Real captures of the running build ship with the source in assets/screenshots.</text>
+</g>
+</svg>
