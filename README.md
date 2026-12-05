@@ -1,3 +1,5 @@
+![DocuFlow AI — from topic to documentary, automatically](assets/branding/banner.svg)
+
 # DocuFlow AI
 
 **From a topic to a finished documentary, on one ordinary machine.**
