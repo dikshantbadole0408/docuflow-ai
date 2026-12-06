@@ -6,7 +6,7 @@
 # the API needs it for rendering, probing and 2D motion-graphic fallbacks.
 
 # ---------- stage 1: build the studio UI ----------
-FROM node:20-slim AS web
+FROM node:26-slim AS web
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
