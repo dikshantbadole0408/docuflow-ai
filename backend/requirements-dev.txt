@@ -5,4 +5,4 @@
 # FFmpeg and FFprobe must still be on PATH for the render tests
 # (scripts/install_ffmpeg_linux.sh installs a static build without root).
 -r requirements.txt
-pytest>=8.0
+pytest>=9.2.0
