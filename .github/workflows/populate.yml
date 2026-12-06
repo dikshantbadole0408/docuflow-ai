@@ -1,0 +1,36 @@
+name: Populate repository
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hydrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the project archive
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/docuflow.zip "https://docuflow-hydrate-staging-p1d5wp-preview.freebuff.site/DocuFlow-AI.zip"
+          echo "ab67b3fa557540bd6a53849352b1b315a4aba3212742f5848095fcbc1612b39d  /tmp/docuflow.zip" | sha256sum -c -
+
+      - name: Extract over the working tree
+        run: |
+          set -euo pipefail
+          unzip -q /tmp/docuflow.zip -d /tmp/src
+          cp -a /tmp/src/DocuFlow-AI/. .
+          git add -A
+          git status --short | head -40
+          echo "tracked files: $(git ls-files | wc -l)"
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "dikshantbadole0408"
+          git config user.email "dikshantbadole0408@users.noreply.github.com"
+          git commit -m "feat: publish the complete DocuFlow AI source tree" || echo "nothing to commit"
+          git push
