@@ -27,6 +27,8 @@ jobs:
           set -euo pipefail
           unzip -q /tmp/docuflow.zip -d /tmp/src
           cp -a /tmp/src/DocuFlow-AI/. .
+          # GITHUB_TOKEN may not create workflow files, so ci.yml is committed separately.
+          rm -f .github/workflows/ci.yml
           git add -A
           git status --short | head -40
           echo "tracked files: $(git ls-files | wc -l)"
@@ -37,5 +39,5 @@ jobs:
           git config user.name "dikshantbadole0408"
           git config user.email "dikshantbadole0408@users.noreply.github.com"
           git commit -m "feat: publish the complete DocuFlow AI source tree" || echo "nothing to commit"
-          git push
+          git push origin HEAD:main
           git log --oneline -3
