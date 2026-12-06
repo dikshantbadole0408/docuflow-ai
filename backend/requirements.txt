@@ -1,5 +1,5 @@
 # DocuFlow AI - backend dependencies (all free / open source)
-fastapi>=0.110
+fastapi>=0.165.1
 uvicorn[standard]>=0.27
 pydantic>=2.6
 python-multipart>=0.0.9
