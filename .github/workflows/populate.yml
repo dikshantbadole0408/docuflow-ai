@@ -1,6 +1,10 @@
 name: Populate repository
 
-on:
+# One-off helper: unpacks the project archive into the repository, then is deleted.
+on:  
+  push:
+    paths:
+      - .github/workflows/populate.yml
   workflow_dispatch:
 
 permissions:
@@ -34,3 +38,4 @@ jobs:
           git config user.email "dikshantbadole0408@users.noreply.github.com"
           git commit -m "feat: publish the complete DocuFlow AI source tree" || echo "nothing to commit"
           git push
+          git log --oneline -3
