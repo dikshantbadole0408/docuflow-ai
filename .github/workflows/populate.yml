@@ -1,6 +1,7 @@
 name: Populate repository
 
-# One-off helper: unpacks the project archive into the repository, then is deleted.
+# One-off helper: unpacks the project archive into the repository, attaches it to the
+# v0.9.0 release, then is deleted.
 on:  
   push:
     paths:
@@ -21,6 +22,7 @@ jobs:
           set -euo pipefail
           curl -fsSL --retry 3 -o /tmp/docuflow.zip "https://docuflow-hydrate-staging-p1d5wp-preview.freebuff.site/DocuFlow-AI.zip"
           echo "ab67b3fa557540bd6a53849352b1b315a4aba3212742f5848095fcbc1612b39d  /tmp/docuflow.zip" | sha256sum -c -
+          cp /tmp/docuflow.zip "$RUNNER_TEMP/DocuFlow-AI-v0.9.0-source.zip"
 
       - name: Extract over the working tree
         run: |
@@ -30,7 +32,7 @@ jobs:
           # GITHUB_TOKEN may not create workflow files, so ci.yml is committed separately.
           rm -f .github/workflows/ci.yml
           git add -A
-          git status --short | head -40
+          git status --short | head -20
           echo "tracked files: $(git ls-files | wc -l)"
 
       - name: Commit and push
@@ -40,4 +42,12 @@ jobs:
           git config user.email "dikshantbadole0408@users.noreply.github.com"
           git commit -m "feat: publish the complete DocuFlow AI source tree" || echo "nothing to commit"
           git push origin HEAD:main
-          git log --oneline -3
+
+      - name: Attach the source archive to the v0.9.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v0.9.0 "$RUNNER_TEMP/DocuFlow-AI-v0.9.0-source.zip" --clobber
+          gh release edit v0.9.0 --draft=false --prerelease
+          gh release view v0.9.0 --json tagName,isDraft,isPrerelease,assets
