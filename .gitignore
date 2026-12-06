@@ -1,0 +1,49 @@
+# --- secrets ---
+.env
+.env.local
+client_secret*.json
+storage/.secret_key
+
+# --- python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- node ---
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# --- generated media (never commit large files) ---
+storage/temp/*
+storage/exports/*
+storage/projects/*
+storage/voiceovers/*
+storage/media/*
+storage/thumbnails/*
+storage/music/*
+storage/logs/*
+storage/docuflow.db
+storage/docuflow.db-shm
+storage/docuflow.db-wal
+
+# keep the folder skeleton
+!storage/**/.gitkeep
+
+# --- tools ---
+.tools/
+ffmpeg*/
+
+# --- typescript build state ---
+*.tsbuildinfo
+
+# --- local transfer bundle (regenerate with: git bundle create docuflow-ai.bundle --all) ---
+*.bundle
+
+# --- account-level portfolio staging (belongs to separate repos, never to this one) ---
+github-portfolio/

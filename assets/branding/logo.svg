@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DocuFlow AI logo">
+  <title>DocuFlow AI</title>
+  <defs>
+    <clipPath id="tile">
+      <rect width="128" height="128" rx="28"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="#0B1220"/>
+    <path d="M0 128 L128 0 L128 128 Z" fill="#111C30"/>
+    <!-- film frame -->
+    <rect x="24" y="30" width="80" height="68" rx="10" fill="none" stroke="#E3B25C" stroke-width="6"/>
+    <!-- sprocket holes -->
+    <rect x="31" y="38" width="10" height="8" rx="2" fill="#E3B25C" opacity="0.55"/>
+    <rect x="31" y="60" width="10" height="8" rx="2" fill="#E3B25C" opacity="0.55"/>
+    <rect x="31" y="82" width="10" height="8" rx="2" fill="#E3B25C" opacity="0.55"/>
+    <rect x="87" y="38" width="10" height="8" rx="2" fill="#E3B25C" opacity="0.55"/>
+    <rect x="87" y="60" width="10" height="8" rx="2" fill="#E3B25C" opacity="0.55"/>
+    <rect x="87" y="82" width="10" height="8" rx="2" fill="#E3B25C" opacity="0.55"/>
+    <!-- timeline bars: the "flow" -->
+    <rect x="50" y="46" width="28" height="6" rx="3" fill="#EAF0F8"/>
+    <rect x="50" y="61" width="20" height="6" rx="3" fill="#EAF0F8" opacity="0.72"/>
+    <rect x="50" y="76" width="24" height="6" rx="3" fill="#EAF0F8" opacity="0.45"/>
+    <!-- play head -->
+    <path d="M62 58 L74 64 L62 70 Z" fill="#E3B25C"/>
+  </g>
+</svg>

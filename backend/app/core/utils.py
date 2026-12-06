@@ -1,0 +1,193 @@
+"""Small shared utilities: text, time, files, DOCX export, SRT timing."""
+from __future__ import annotations
+
+import math
+import re
+import unicodedata
+import zipfile
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+WORD_RE = re.compile(r"[\w\u0900-\u097F']+", re.UNICODE)
+SENTENCE_SPLIT = re.compile(r"(?<=[.!?।])\s+")
+
+
+# --------------------------------------------------------------------------
+# Text
+# --------------------------------------------------------------------------
+def word_count(text: str) -> int:
+    return len(WORD_RE.findall(text or ""))
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = [p.strip() for p in SENTENCE_SPLIT.split((text or "").strip()) if p.strip()]
+    return parts or ([text.strip()] if text.strip() else [])
+
+
+def split_words(text: str, max_words: int) -> list[str]:
+    """Split text into caption-sized chunks that end on sentence boundaries when possible."""
+    sentences = split_sentences(text)
+    chunks: list[str] = []
+    current: list[str] = []
+    for sentence in sentences:
+        words = sentence.split()
+        if not words:
+            continue
+        if len(words) > max_words:
+            # hard-split very long sentences on commas / spaces
+            if current:
+                chunks.append(" ".join(current))
+                current = []
+            buf: list[str] = []
+            for w in words:
+                buf.append(w)
+                if len(buf) >= max_words:
+                    chunks.append(" ".join(buf))
+                    buf = []
+            if buf:
+                current = buf
+            continue
+        if len(current) + len(words) > max_words and current:
+            chunks.append(" ".join(current))
+            current = []
+        current.extend(words)
+    if current:
+        chunks.append(" ".join(current))
+    return [c.strip() for c in chunks if c.strip()]
+
+
+def slugify(text: str, fallback: str = "docuflow") -> str:
+    ascii_text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode()
+    slug = re.sub(r"[^a-zA-Z0-9]+", "-", ascii_text).strip("-").lower()
+    return slug[:60] or fallback
+
+
+def truncate(text: str, limit: int, suffix: str = "…") -> str:
+    text = (text or "").strip()
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + suffix
+
+
+def clamp(value: float, low: float, high: float) -> float:
+    return max(low, min(high, value))
+
+
+def human_duration(seconds: float) -> str:
+    seconds = int(round(seconds or 0))
+    h, rem = divmod(seconds, 3600)
+    m, s = divmod(rem, 60)
+    if h:
+        return f"{h}h {m:02d}m {s:02d}s"
+    if m:
+        return f"{m}m {s:02d}s"
+    return f"{s}s"
+
+
+# --------------------------------------------------------------------------
+# Subtitle timing
+# --------------------------------------------------------------------------
+def srt_time(seconds: float) -> str:
+    seconds = max(0.0, float(seconds))
+    ms = int(round(seconds * 1000))
+    h, ms = divmod(ms, 3_600_000)
+    m, ms = divmod(ms, 60_000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def vtt_time(seconds: float) -> str:
+    return srt_time(seconds).replace(",", ".")
+
+
+def ass_time(seconds: float) -> str:
+    seconds = max(0.0, float(seconds))
+    cs = int(round(seconds * 100))
+    h, cs = divmod(cs, 360_000)
+    m, cs = divmod(cs, 6000)
+    s, cs = divmod(cs, 100)
+    return f"{h:d}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+# --------------------------------------------------------------------------
+# DOCX export without extra dependencies
+# --------------------------------------------------------------------------
+_CONTENT_TYPES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>"""
+
+_RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>"""
+
+
+def write_docx(path: Path, title: str, paragraphs: list[str]) -> Path:
+    """Write a minimal, valid .docx (Word/LibreOffice open it fine)."""
+    body: list[str] = []
+
+    def para(text: str, bold: bool = False, size: int = 24) -> str:
+        rpr = f'<w:rPr><w:b/><w:sz w:val="{size}"/></w:rPr>' if bold else f'<w:rPr><w:sz w:val="{size}"/></w:rPr>'
+        return (
+            "<w:p><w:r>" + rpr + f'<w:t xml:space="preserve">{escape(text)}</w:t></w:r></w:p>'
+        )
+
+    body.append(para(title, bold=True, size=36))
+    body.append(para("Generated by DocuFlow AI", size=18))
+    for text in paragraphs:
+        body.append(para(text or " ", size=24))
+
+    document = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        "<w:body>" + "".join(body) + "</w:body></w:document>"
+    )
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", _CONTENT_TYPES)
+        zf.writestr("_rels/.rels", _RELS)
+        zf.writestr("word/document.xml", document)
+    return path
+
+
+# --------------------------------------------------------------------------
+# Files / formatting
+# --------------------------------------------------------------------------
+def human_bytes(num: int | float) -> str:
+    num = float(num or 0)
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if num < 1024 or unit == "TB":
+            return f"{num:.1f} {unit}" if unit != "B" else f"{int(num)} B"
+        num /= 1024
+    return f"{num:.1f} TB"
+
+
+def rel_to_storage(path: str | Path | None) -> str | None:
+    """Store paths relative to storage/ so projects stay portable."""
+    if not path:
+        return None
+    from .config import STORAGE_DIR
+
+    try:
+        return str(Path(path).resolve().relative_to(STORAGE_DIR.resolve())).replace("\\", "/")
+    except Exception:
+        return str(path)
+
+
+def safe_float(value: object, default: float = 0.0) -> float:
+    try:
+        return float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return default
+
+
+def estimate_caption_duration(text: str, lang: str = "en") -> float:
+    wpm = 128 if lang == "hi" else 142
+    words = max(1, word_count(text))
+    return max(1.2, words / wpm * 60)
+
+
+def round_up(value: float, step: float = 0.1) -> float:
+    return math.ceil(value / step) * step

@@ -1,0 +1,5 @@
+# Optional: only needed for YouTube OAuth + upload (Module 13).
+# The rest of DocuFlow AI works without these.
+google-auth>=2.28
+google-auth-oauthlib>=1.2
+google-api-python-client>=2.120

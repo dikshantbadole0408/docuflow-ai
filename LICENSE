@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-party components keep their own licences. DocuFlow AI depends on
+MIT/BSD/Apache-2.0 licensed packages (FastAPI, Uvicorn, React, Vite, Tailwind,
+Pillow, httpx, edge-tts). FFmpeg, Blender and Piper are separate programs that
+the application invokes if they are installed; they are not bundled here and
+are distributed under their own licences (FFmpeg LGPL/GPL, Blender GPL,
+Piper MIT/Rhubarb). Media downloaded at runtime (Wikimedia Commons, Pexels,
+Pixabay, Openverse) keeps the licence recorded next to each asset.

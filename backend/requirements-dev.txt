@@ -1,0 +1,8 @@
+# DocuFlow AI - contributor / CI tooling. Not needed to run the app.
+#
+#   pip install -r backend/requirements-dev.txt
+#
+# FFmpeg and FFprobe must still be on PATH for the render tests
+# (scripts/install_ffmpeg_linux.sh installs a static build without root).
+-r requirements.txt
+pytest>=8.0

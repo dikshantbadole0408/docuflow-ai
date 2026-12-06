@@ -9,8 +9,11 @@
       <rect width="128" height="128" rx="28"/>
     </clipPath>
   </defs>
+
   <rect width="1280" height="320" fill="url(#bg)"/>
   <rect x="0" y="0" width="1280" height="4" fill="#E3B25C"/>
+
+  <!-- mark, positioned at 96,96 -->
   <g transform="translate(96 96)" clip-path="url(#mark)">
     <rect width="128" height="128" fill="#0F1A2C"/>
     <path d="M0 128 L128 0 L128 128 Z" fill="#14203A"/>
@@ -26,12 +29,16 @@
     <rect x="50" y="76" width="24" height="6" rx="3" fill="#EAF0F8" opacity="0.45"/>
     <path d="M62 58 L74 64 L62 70 Z" fill="#E3B25C"/>
   </g>
+
   <text x="272" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="600" fill="#F2F6FC" letter-spacing="-1">DocuFlow AI</text>
   <text x="274" y="200" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" fill="#8FA3BF" letter-spacing="0.2">From topic to documentary. Automatically.</text>
+
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#5F7796">
     <text x="274" y="250">Research · Script · Scenes · Narration · Subtitles · FFmpeg render</text>
     <text x="274" y="278">FastAPI · React · SQLite · local-first, no paid API required</text>
   </g>
+
+  <!-- production line motif -->
   <g stroke="#1B2A44" stroke-width="2">
     <line x1="880" y1="262" x2="1184" y2="262"/>
   </g>

@@ -1,0 +1,90 @@
+name: Bug report
+description: Report a reproducible defect
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please check `docs/TEST_REPORT.md` and
+        `docs/BUG_REPORT.md` first — the defect may already be known and documented.
+  - type: input
+    id: summary
+    attributes:
+      label: What happened?
+      description: One or two sentences describing the defect.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a project with ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the error text, not only "it does not work".
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Backend API
+        - Render pipeline (FFmpeg)
+        - Research
+        - Script generation
+        - Scene planner
+        - Voice / TTS
+        - Visuals
+        - Subtitles
+        - Music
+        - Thumbnail
+        - SEO
+        - YouTube publishing
+        - Blender animation
+        - Frontend UI
+        - Installation / deployment
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, Node and FFmpeg versions.
+      placeholder: Windows 11, Python 3.12.4, Node 20.11, FFmpeg 7.0.2
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: |
+        Paste the tail of `storage/logs/` output. Remove API keys, tokens and personal paths.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed secrets and personal data from the logs above
+          required: true
+        - label: I searched existing issues and this is not a documented limitation
+          required: true

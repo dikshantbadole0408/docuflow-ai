@@ -1,0 +1,77 @@
+name: Feature request
+description: Propose a capability that does not exist yet
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `docs/FEATURE_STATUS.md` lists what exists today. Please check it first — planned
+        items already appear in the roadmap.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you unable to do today, and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour you want. A sketch of the UI or API is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including "do nothing" or an existing workaround.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Backend API
+        - Render pipeline (FFmpeg)
+        - Research
+        - Script generation
+        - Scene planner
+        - Voice / TTS
+        - Visuals
+        - Subtitles
+        - Music
+        - Thumbnail
+        - SEO
+        - YouTube publishing
+        - Blender animation
+        - Frontend UI
+        - Installation / deployment
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: local
+    attributes:
+      label: Can this stay local and free?
+      description: |
+        The project targets an 8 GB Windows machine with no paid APIs. Proposals that need a
+        paid service are still welcome but must degrade gracefully.
+      options:
+        - "Yes — works fully offline"
+        - "Yes — needs internet but no key or payment"
+        - "Needs a free API key the user provides"
+        - "Needs paid hardware or a paid service"
+        - "Not sure"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked `docs/FEATURE_STATUS.md` and this is not already listed
+          required: true

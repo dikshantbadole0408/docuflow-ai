@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-slate-300 antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  font-size: 14px;
+}
+
+.light body,
+html.light body {
+  @apply bg-slate-100 text-slate-800;
+}
+
+/* Scrollbars — thin, neutral, no accent */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #23272e;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333941;
+  background-clip: content-box;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(224, 162, 74, 0.7);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Work surface: one radius, one hairline, no blur or glow */
+  .card {
+    @apply rounded-lg border border-white/[0.07] bg-ink-850 shadow-panel;
+  }
+  .light .card {
+    @apply border-slate-200 bg-white shadow-sm;
+  }
+  .card-pad {
+    @apply p-5;
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500;
+  }
+  .light .label {
+    @apply text-slate-500;
+  }
+  .input {
+    @apply w-full rounded-md border border-white/10 bg-ink-900 px-3 py-2 text-[13px] text-slate-100
+      outline-none transition placeholder:text-slate-600 focus:border-gold-400/60 focus:ring-1 focus:ring-gold-400/20;
+  }
+  .light .input {
+    @apply border-slate-300 bg-white text-slate-800 placeholder:text-slate-400;
+  }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-md px-3.5 py-2 text-[13px]
+      font-medium transition disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn bg-gold-400 text-ink-950 hover:bg-gold-300;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-transparent text-slate-300 hover:border-white/20 hover:bg-white/[0.04] hover:text-white;
+  }
+  .light .btn-ghost {
+    @apply border-slate-300 text-slate-700 hover:border-slate-400 hover:text-slate-900;
+  }
+  .btn-danger {
+    @apply btn border border-red-500/30 bg-transparent text-red-300 hover:bg-red-500/10;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded border border-white/10 bg-white/[0.02] px-2 py-0.5
+      text-[11px] font-medium text-slate-400;
+  }
+  .link {
+    @apply text-gold-300 underline-offset-4 hover:underline;
+  }
+  /* Section rule used under panel titles */
+  .rule {
+    @apply border-t border-white/[0.06];
+  }
+  .mono-num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

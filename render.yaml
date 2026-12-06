@@ -1,0 +1,38 @@
+# Render Blueprint - free Docker web service for the DocuFlow AI studio.
+#
+# How to use:
+#   1. Push this repository to GitHub (the `deploy` branch or `main`).
+#   2. Render Dashboard -> New -> Blueprint -> pick the repository -> Apply.
+#   3. Render builds ./Dockerfile and serves the whole app on one URL.
+#
+# Free plan facts (render.com/pricing and render.com/docs/free, checked 2026-12):
+#   512 MB RAM, 0.1 CPU, 750 instance hours/month, no credit card, sleeps after
+#   15 minutes idle and wakes in ~1 minute, ephemeral filesystem, 5 GB/month
+#   bandwidth, free Postgres expires after 30 days.
+#
+# Because the disk is ephemeral, this hosted instance is a *studio shell*: it
+# runs the full API and UI, but projects and rendered media only survive until
+# the service restarts. Permanent projects belong on the local install
+# (docs/DEPLOYMENT_PLAN.md explains the local-first architecture).
+
+services:
+  - type: web
+    name: docuflow-ai
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DOCUFLOW_ENV
+        value: production
+      - key: DOCUFLOW_STORAGE_DIR
+        value: /app/storage
+      - key: DOCUFLOW_TTS_PROVIDER
+        value: edge
+      - key: DOCUFLOW_MAX_UPLOAD_MB
+        value: "64"
+      - key: DOCUFLOW_LLM_PROVIDER
+        value: none

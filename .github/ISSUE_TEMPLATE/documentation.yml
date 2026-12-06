@@ -1,0 +1,34 @@
+name: Documentation issue
+description: Report wrong, missing or outdated documentation
+title: "[Docs]: "
+labels: ["documentation", "needs-triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      description: File and section, e.g. `docs/WINDOWS_SETUP.md` §5 Piper.
+      placeholder: docs/WINDOWS_SETUP.md — section 5
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Quote the sentence that misled you, if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: The command or wording that actually worked for you.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am reporting documentation, not a code defect
+          required: true

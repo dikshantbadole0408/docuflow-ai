@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation and setup guide
+    url: https://github.com/dikshantbadole0408/docuflow-ai/blob/main/docs/WINDOWS_SETUP.md
+    about: Windows install, FFmpeg, Blender and Piper setup before you open an issue.
+  - name: Feature status and known limitations
+    url: https://github.com/dikshantbadole0408/docuflow-ai/blob/main/docs/FEATURE_STATUS.md
+    about: What is working, partially working, planned or blocked, with the evidence for each.
