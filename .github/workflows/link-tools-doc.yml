@@ -1,0 +1,55 @@
+name: Link the tools doc
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Insert the link into README.md
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path("README.md")
+          text = p.read_text(encoding="utf-8")
+
+          if "TOOLS_AND_METHODOLOGY" in text:
+              print("README already links the doc")
+              raise SystemExit(0)
+
+          marker = "Everything below is actually imported, invoked or configured by this repository"
+          row = "| [`docs/AI_WORK_LOG.md`](docs/AI_WORK_LOG.md) |"
+          assert marker in text, "intro marker missing"
+          assert row in text, "docs map row missing"
+
+          text = text.replace(
+              "— no aspirational logos.",
+              "— no aspirational logos.\nThe same list with versions, roles and the checks behind each one is in\n"
+              "[`docs/TOOLS_AND_METHODOLOGY.md`](docs/TOOLS_AND_METHODOLOGY.md).",
+              1,
+          )
+          text = text.replace(
+              row,
+              "| [`docs/TOOLS_AND_METHODOLOGY.md`](docs/TOOLS_AND_METHODOLOGY.md) | every tool used, what it does, and the method used to build, test and release |\n" + row,
+              1,
+          )
+          assert text.count("TOOLS_AND_METHODOLOGY") == 2, "expected two links"
+          p.write_text(text, encoding="utf-8")
+          print("README updated")
+          PY
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then echo "nothing to commit"; exit 0; fi
+          git config user.name "dikshantbadole0408"
+          git config user.email "dikshantbadole0408@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: link the tools and methodology document from the README"
+          git push
