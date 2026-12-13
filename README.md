@@ -86,6 +86,8 @@ screen demonstrates is documented in [`assets/screenshots/README.md`](assets/scr
 ## Tech stack & tools
 
 Everything below is actually imported, invoked or configured by this repository — no aspirational logos.
+The same list with versions, roles and the checks behind each one is in
+[`docs/TOOLS_AND_METHODOLOGY.md`](docs/TOOLS_AND_METHODOLOGY.md).
 
 | Layer | Tool | Version | Used for |
 |---|---|---|---|
@@ -354,6 +356,7 @@ The free instance has ephemeral disk — treat it as a shareable demo, not film 
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Mermaid diagrams: context, modules, data model, production flow, render pipeline, job states |
 | [`docs/api/API_REFERENCE.md`](docs/api/API_REFERENCE.md) | all 98 operations on 86 paths, generated from the served OpenAPI |
 | [`docs/database/`](docs/database/README.md) | schema (21 tables), ER diagram, migrations, seed, backup and restore |
+| [`docs/TOOLS_AND_METHODOLOGY.md`](docs/TOOLS_AND_METHODOLOGY.md) | every tool used, what it does, and the method used to build, test and release |
 | [`docs/AI_WORK_LOG.md`](docs/AI_WORK_LOG.md) | chronological record of the build, including commit messages |
 | [`assets/screenshots/`](assets/screenshots/README.md) | the ten screenshots and what each demonstrates |
 | [`CHANGELOG.md`](CHANGELOG.md) | version history in Keep a Changelog form |
